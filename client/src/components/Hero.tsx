@@ -37,6 +37,8 @@ export function Hero() {
       if (Array.isArray(results) && results.length > 0) {
         setLatestImage(results[results.length - 1].imageUrl);
         
+        // Trigger a single immediate download to provoke the browser's 
+        // "Allow multiple downloads" permission prompt
         results.forEach((image, index) => {
           setTimeout(() => {
             const link = document.createElement("a");
