@@ -57,23 +57,23 @@ export function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="max-w-3xl mx-auto space-y-8"
+        className="max-w-3xl mx-auto space-y-6 md:space-y-8"
       >
-        <div className="space-y-4">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground font-heading">
+        <div className="space-y-3 md:space-y-4">
+          <h1 className="text-3xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground font-heading leading-[1.1]">
             Portraits of <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">Character</span>
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="text-base md:text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed px-2">
             Generate unique, high-quality AI portraits of men. Each creation is distinct, capturing a moment that never happened.
           </p>
         </div>
 
-        <div className="flex flex-col items-center gap-8">
+        <div className="flex flex-col items-center gap-6 md:gap-8">
           <Button
             size="lg"
             onClick={handleGenerate}
             disabled={generateMutation.isPending}
-            className="group relative overflow-hidden rounded-full px-12 py-8 text-lg shadow-xl transition-all hover:scale-105 hover:shadow-2xl disabled:hover:scale-100"
+            className="w-full sm:w-auto group relative overflow-hidden rounded-full px-8 md:px-12 py-6 md:py-8 text-base md:text-lg shadow-xl transition-all hover:scale-105 hover:shadow-2xl disabled:hover:scale-100"
           >
             <span className="relative z-10 flex items-center gap-3">
               {generateMutation.isPending ? (

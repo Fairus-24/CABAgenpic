@@ -6,12 +6,12 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/10">
       {/* Navigation / Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 px-6 py-4 flex items-center justify-between bg-background/80 backdrop-blur-md border-b border-border/40">
+      <header className="fixed top-0 left-0 right-0 z-50 px-4 md:px-6 py-3 md:py-4 flex items-center justify-between bg-background/80 backdrop-blur-md border-b border-border/40">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-primary-foreground font-heading font-bold text-lg">
+          <div className="w-7 h-7 md:w-8 md:h-8 bg-primary rounded-lg flex items-center justify-center text-primary-foreground font-heading font-bold text-base md:text-lg">
             M
           </div>
-          <span className="font-heading font-semibold text-lg tracking-tight">ManGen.ai</span>
+          <span className="font-heading font-semibold text-base md:text-lg tracking-tight">ManGen.ai</span>
         </div>
         <a 
           href="https://github.com" 

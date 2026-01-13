@@ -35,12 +35,12 @@ export function ImageGrid() {
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 pb-24">
-      <div className="flex items-center gap-4 mb-8">
-        <h2 className="text-2xl font-heading font-semibold">Recent Creations</h2>
+      <div className="flex items-center gap-4 mb-6 md:mb-8">
+        <h2 className="text-xl md:text-2xl font-heading font-semibold">Recent Creations</h2>
         <div className="h-px flex-1 bg-border/60" />
       </div>
       
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6">
         <AnimatePresence mode="popLayout">
           {images.map((image, index) => (
             <motion.div
@@ -50,7 +50,7 @@ export function ImageGrid() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
-              className="group relative aspect-[3/4] rounded-xl overflow-hidden bg-secondary shadow-md hover:shadow-xl transition-all duration-300 ring-1 ring-border/50"
+              className="group relative aspect-[3/4] rounded-lg md:rounded-xl overflow-hidden bg-secondary shadow-sm hover:shadow-xl transition-all duration-300 ring-1 ring-border/50"
             >
               <img
                 src={image.imageUrl}
@@ -63,10 +63,10 @@ export function ImageGrid() {
                 <Button
                   size="icon"
                   variant="secondary"
-                  className="rounded-full h-12 w-12 shadow-lg scale-90 group-hover:scale-100 transition-transform duration-300"
+                  className="rounded-full h-10 w-10 md:h-12 md:w-12 shadow-lg scale-90 group-hover:scale-100 transition-transform duration-300"
                   onClick={() => handleDownload(image.imageUrl, image.id)}
                 >
-                  <Download className="h-5 w-5 text-foreground" />
+                  <Download className="h-4 w-4 md:h-5 md:h-5 text-foreground" />
                 </Button>
               </div>
             </motion.div>
