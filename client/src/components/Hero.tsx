@@ -1,0 +1,105 @@
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Sparkles, Loader2, Download } from "lucide-react";
+import { useGenerateImage } from "@/hooks/use-images";
+import { useState } from "react";
+
+export function Hero() {
+  const generateMutation = useGenerateImage();
+  const [latestImage, setLatestImage] = useState<string | null>(null);
+
+  const handleGenerate = async () => {
+    try {
+      const result = await generateMutation.mutateAsync();
+      setLatestImage(result.imageUrl);
+    } catch (e) {
+      // handled by mutation hook
+    }
+  };
+
+  const handleDownload = () => {
+    if (!latestImage) return;
+    const link = document.createElement("a");
+    link.href = latestImage;
+    link.download = `generated-man-${Date.now()}.png`;
+    link.target = "_blank";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  return (
+    <section className="relative w-full py-12 md:py-24 lg:py-32 flex flex-col items-center justify-center text-center px-4 overflow-hidden">
+      {/* Background decoration */}
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 opacity-30 pointer-events-none">
+        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-3xl" />
+      </div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="max-w-3xl mx-auto space-y-8"
+      >
+        <div className="space-y-4">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground font-heading">
+            Portraits of <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">Character</span>
+          </h1>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed">
+            Generate unique, high-quality AI portraits of men. Each creation is distinct, capturing a moment that never happened.
+          </p>
+        </div>
+
+        <div className="flex flex-col items-center gap-8">
+          <Button
+            size="lg"
+            onClick={handleGenerate}
+            disabled={generateMutation.isPending}
+            className="group relative overflow-hidden rounded-full px-12 py-8 text-lg shadow-xl transition-all hover:scale-105 hover:shadow-2xl disabled:hover:scale-100"
+          >
+            <span className="relative z-10 flex items-center gap-3">
+              {generateMutation.isPending ? (
+                <>
+                  <Loader2 className="h-5 w-5 animate-spin" />
+                  Generating Portrait...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="h-5 w-5 transition-transform group-hover:rotate-12" />
+                  Generate New Man
+                </>
+              )}
+            </span>
+            <div className="absolute inset-0 -z-0 bg-gradient-to-r from-primary to-primary/80 opacity-100 transition-opacity group-hover:opacity-90" />
+          </Button>
+
+          {/* Featured Result */}
+          {latestImage && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              className="relative mt-8 group w-full max-w-sm aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border border-white/20"
+            >
+              <img
+                src={latestImage}
+                alt="Generated Portrait"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                <Button 
+                  onClick={handleDownload}
+                  variant="secondary" 
+                  className="w-full gap-2 shadow-lg"
+                >
+                  <Download className="h-4 w-4" />
+                  Download High-Res
+                </Button>
+              </div>
+            </motion.div>
+          )}
+        </div>
+      </motion.div>
+    </section>
+  );
+}
