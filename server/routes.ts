@@ -48,10 +48,9 @@ export async function registerRoutes(
         });
       };
 
-      const results = [];
-      for (let i = 0; i < count; i++) {
-        results.push(await generateSingle());
-      }
+      const results = await Promise.all(
+        Array.from({ length: count }).map(() => generateSingle())
+      );
 
       res.status(201).json(results);
     } catch (error) {

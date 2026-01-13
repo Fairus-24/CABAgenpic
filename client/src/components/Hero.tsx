@@ -78,12 +78,12 @@ export function Hero() {
               {generateMutation.isPending ? (
                 <>
                   <Loader2 className="h-5 w-5 animate-spin" />
-                  Generating 10 Portraits...
+                  Generating 10 Different Men...
                 </>
               ) : (
                 <>
                   <Sparkles className="h-5 w-5 transition-transform group-hover:rotate-12" />
-                  Generate & Download 10 Men
+                  Generate 10 Different Men
                 </>
               )}
             </span>
