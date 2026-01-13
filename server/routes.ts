@@ -17,34 +17,43 @@ export async function registerRoutes(
 
   app.post(api.images.generate.path, async (req, res) => {
     try {
-      // Randomize prompt elements to ensure uniqueness
-      const ethnicities = ["Asian", "African", "Caucasian", "Latino", "Middle Eastern", "South Asian"];
-      const ages = ["young adult", "middle-aged", "elderly", "20s", "30s", "40s", "50s"];
-      const styles = ["casual", "professional", "streetwear", "formal", "sporty"];
-      const expressions = ["smiling", "serious", "neutral", "laughing", "thoughtful"];
-      const lighting = ["natural light", "studio lighting", "cinematic lighting", "sunset", "golden hour"];
-
-      const randomElement = (arr: string[]) => arr[Math.floor(Math.random() * arr.length)];
+      const { count = 1 } = api.images.generate.input.parse(req.body);
       
-      const prompt = `A realistic portrait of a ${randomElement(ages)} ${randomElement(ethnicities)} man, ${randomElement(styles)} style, ${randomElement(expressions)} expression, ${randomElement(lighting)}, high quality, highly detailed, 4k photo`;
+      const generateSingle = async () => {
+        // Randomize prompt elements to ensure uniqueness
+        const ethnicities = ["Asian", "African", "Caucasian", "Latino", "Middle Eastern", "South Asian"];
+        const ages = ["young adult", "middle-aged", "elderly", "20s", "30s", "40s", "50s"];
+        const styles = ["casual", "professional", "streetwear", "formal", "sporty"];
+        const expressions = ["smiling", "serious", "neutral", "laughing", "thoughtful"];
+        const lighting = ["natural light", "studio lighting", "cinematic lighting", "sunset", "golden hour"];
 
-      const response = await openai.images.generate({
-        model: "gpt-image-1",
-        prompt: prompt,
-        size: "1024x1024",
-      });
+        const randomElement = (arr: string[]) => arr[Math.floor(Math.random() * arr.length)];
+        
+        const prompt = `A realistic portrait of a ${randomElement(ages)} ${randomElement(ethnicities)} man, ${randomElement(styles)} style, ${randomElement(expressions)} expression, ${randomElement(lighting)}, high quality, highly detailed, 4k photo`;
 
-      const base64 = response.data[0]?.b64_json;
-      if (!base64) throw new Error("Failed to generate image data");
-      
-      const imageUrl = `data:image/png;base64,${base64}`;
+        const response = await openai.images.generate({
+          model: "gpt-image-1",
+          prompt: prompt,
+          size: "1024x1024",
+        });
 
-      const image = await storage.createImage({
-        prompt: prompt,
-        imageUrl: imageUrl,
-      });
+        const base64 = response.data[0]?.b64_json;
+        if (!base64) throw new Error("Failed to generate image data");
+        
+        const imageUrl = `data:image/png;base64,${base64}`;
 
-      res.status(201).json(image);
+        return await storage.createImage({
+          prompt: prompt,
+          imageUrl: imageUrl,
+        });
+      };
+
+      const results = [];
+      for (let i = 0; i < count; i++) {
+        results.push(await generateSingle());
+      }
+
+      res.status(201).json(results);
     } catch (error) {
       console.error("Image generation error:", error);
       res.status(500).json({ 

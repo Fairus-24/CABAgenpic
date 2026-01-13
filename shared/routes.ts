@@ -6,9 +6,11 @@ export const api = {
     generate: {
       method: "POST" as const,
       path: "/api/images/generate",
-      input: z.object({}), 
+      input: z.object({
+        count: z.number().min(1).max(10).optional().default(1),
+      }),
       responses: {
-        201: z.custom<typeof images.$inferSelect>(),
+        201: z.array(z.custom<typeof images.$inferSelect>()),
         500: z.object({ message: z.string() }),
       },
     },
