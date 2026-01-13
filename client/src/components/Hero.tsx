@@ -10,8 +10,24 @@ export function Hero() {
 
   const handleGenerate = async () => {
     try {
-      const result = await generateMutation.mutateAsync();
-      setLatestImage(result.imageUrl);
+      const results = await generateMutation.mutateAsync({ count: 10 });
+      if (Array.isArray(results) && results.length > 0) {
+        setLatestImage(results[0].imageUrl);
+        
+        // Auto-download all images
+        for (let i = 0; i < results.length; i++) {
+          const image = results[i];
+          setTimeout(() => {
+            const link = document.createElement("a");
+            link.href = image.imageUrl;
+            link.download = `generated-man-${image.id}-${Date.now()}.png`;
+            link.target = "_blank";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+          }, i * 300); // 300ms delay between downloads
+        }
+      }
     } catch (e) {
       // handled by mutation hook
     }
@@ -62,12 +78,12 @@ export function Hero() {
               {generateMutation.isPending ? (
                 <>
                   <Loader2 className="h-5 w-5 animate-spin" />
-                  Generating Portrait...
+                  Generating 10 Portraits...
                 </>
               ) : (
                 <>
                   <Sparkles className="h-5 w-5 transition-transform group-hover:rotate-12" />
-                  Generate New Man
+                  Generate & Download 10 Men
                 </>
               )}
             </span>
