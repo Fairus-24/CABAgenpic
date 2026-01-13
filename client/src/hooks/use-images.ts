@@ -19,11 +19,11 @@ export function useGenerateImage() {
   const { toast } = useToast();
 
   return useMutation({
-    mutationFn: async () => {
+    mutationFn: async (params?: { count?: number }) => {
       const res = await fetch(api.images.generate.path, {
         method: api.images.generate.method,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({}),
+        body: JSON.stringify(params || {}),
       });
       
       if (!res.ok) {
@@ -33,14 +33,15 @@ export function useGenerateImage() {
       
       return api.images.generate.responses[201].parse(await res.json());
     },
-    onSuccess: (newImage) => {
+    onSuccess: (newImages) => {
+      const imagesArray = Array.isArray(newImages) ? newImages : [newImages];
       queryClient.setQueryData([api.images.list.path], (old: any[] | undefined) => {
-        return old ? [newImage, ...old] : [newImage];
+        return old ? [...imagesArray, ...old] : imagesArray;
       });
       queryClient.invalidateQueries({ queryKey: [api.images.list.path] });
       toast({
-        title: "Image Generated",
-        description: "A new portrait has been created successfully.",
+        title: `${imagesArray.length} Portrait(s) Generated`,
+        description: "New portraits have been created successfully.",
       });
     },
     onError: (error) => {

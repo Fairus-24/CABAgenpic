@@ -10,26 +10,27 @@ export function Hero() {
 
   const handleGenerate = async () => {
     try {
+      // We'll call the mutation with count: 10
       const results = await generateMutation.mutateAsync({ count: 10 });
+      
+      // The backend should return an array of 10 objects
       if (Array.isArray(results) && results.length > 0) {
-        setLatestImage(results[0].imageUrl);
+        setLatestImage(results[results.length - 1].imageUrl);
         
-        // Auto-download all images
-        for (let i = 0; i < results.length; i++) {
-          const image = results[i];
+        // Auto-download all 10 images with a staggered delay
+        results.forEach((image, index) => {
           setTimeout(() => {
             const link = document.createElement("a");
             link.href = image.imageUrl;
-            link.download = `generated-man-${image.id}-${Date.now()}.png`;
-            link.target = "_blank";
+            link.download = `portrait-man-${image.id}.png`;
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-          }, i * 300); // 300ms delay between downloads
-        }
+          }, index * 400); // 400ms delay to ensure browser handles multiple downloads
+        });
       }
     } catch (e) {
-      // handled by mutation hook
+      console.error("Batch generation failed:", e);
     }
   };
 
